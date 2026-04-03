@@ -946,11 +946,27 @@
       text-transform: uppercase;
     }
 
-    .timeline-badge--foundation { background: rgba(22,163,74,0.15);   color: var(--green-400); }
-    .timeline-badge--backend    { background: rgba(245,158,11,0.15);  color: var(--amber-400); }
+    .timeline-badge--foundation { background: rgba(255,255,255,0.08);  color: rgba(255,255,255,0.7); }
+    .timeline-badge--backend    { background: rgba(34,211,238,0.15);  color: #22D3EE; }
     .timeline-badge--frontend   { background: rgba(22,163,74,0.15);   color: var(--green-400); }
-    .timeline-badge--tooling    { background: rgba(245,158,11,0.15);  color: var(--amber-400); }
-    .timeline-badge--ai         { background: rgba(251,191,36,0.15);  color: var(--amber-500); }
+    .timeline-badge--tooling    { background: rgba(192,132,252,0.15); color: #C084FC; }
+    .timeline-badge--ai         { background: rgba(251,191,36,0.15);  color: #FBBF24; }
+    .timeline-badge--security   { background: rgba(251,146,60,0.15);  color: #FB923C; }
+
+    /* Timeline card border accents — right-side for odd (left cards), left-side for even (right cards) */
+    .timeline-item:nth-child(odd)[data-type="foundation"] .timeline-content  { border-right: 4px solid rgba(255,255,255,0.3); }
+    .timeline-item:nth-child(odd)[data-type="frontend"] .timeline-content    { border-right: 4px solid var(--green-400); }
+    .timeline-item:nth-child(odd)[data-type="security"] .timeline-content    { border-right: 4px solid #FB923C; }
+    .timeline-item:nth-child(even)[data-type="backend"] .timeline-content    { border-left: 4px solid #22D3EE; }
+    .timeline-item:nth-child(even)[data-type="tooling"] .timeline-content    { border-left: 4px solid #C084FC; }
+    .timeline-item:nth-child(even)[data-type="ai"] .timeline-content         { border-left: 4px solid #FBBF24; }
+    .timeline-item:nth-child(even)[data-type="frontend"] .timeline-content   { border-left: 4px solid var(--green-400); }
+
+    /* Timeline dot color glow per type */
+    .timeline-item[data-type="backend"] .timeline-dot    { box-shadow: 0 0 0 2px var(--green-500), 0 0 15px rgba(34,211,238,0.5); }
+    .timeline-item[data-type="tooling"] .timeline-dot    { box-shadow: 0 0 0 2px var(--green-500), 0 0 15px rgba(192,132,252,0.5); }
+    .timeline-item[data-type="ai"] .timeline-dot         { box-shadow: 0 0 0 2px var(--green-500), 0 0 15px rgba(251,191,36,0.5); }
+    .timeline-item[data-type="security"] .timeline-dot   { box-shadow: 0 0 0 2px var(--green-500), 0 0 15px rgba(251,146,60,0.5); }
 
     .timeline-end {
       display: flex;
@@ -1155,15 +1171,25 @@
       height: 280px;
       background: rgba(22,163,74,0.10);
       border: 1.5px solid rgba(22,163,74,0.22);
+      justify-content: flex-start;
+      padding-top: 18px;
+    }
+
+    .tam-sam-label {
+      text-align: center;
     }
 
     .tam-circle--som {
-      width: 160px;
-      height: 160px;
+      width: 180px;
+      height: 180px;
       background: rgba(22,163,74,0.22);
       border: 2px solid var(--green-500);
       box-shadow: var(--shadow-glow-green);
       animation: som-pulse 3s ease-in-out infinite;
+    }
+
+    .tam-som-value {
+      font-size: 18px;
     }
 
     @keyframes som-pulse {
@@ -1713,10 +1739,10 @@
       .biz-grid          { grid-template-columns: repeat(2, 1fr); }
       .roadmap-phases    { grid-template-columns: repeat(3, 1fr); }
       .market-layout     { flex-direction: column; gap: 56px; }
-      .tam-visualization { width: 380px; height: 380px; margin: 0 auto; }
-      .tam-circle--tam   { width: 360px; height: 360px; }
-      .tam-circle--sam   { width: 240px; height: 240px; }
-      .tam-circle--som   { width: 136px; height: 136px; }
+      .tam-visualization { width: 400px; height: 400px; margin: 0 auto; }
+      .tam-circle--tam   { width: 380px; height: 380px; }
+      .tam-circle--sam   { width: 250px; height: 250px; }
+      .tam-circle--som   { width: 150px; height: 150px; }
       .cagr-badge        { right: 0; }
     }
 
@@ -1778,10 +1804,11 @@
       .timeline-item:nth-child(even) .timeline-spacer { display: none; }
       .timeline-dot-col { grid-column: 1; }
 
-      .tam-visualization { width: 300px; height: 300px; }
-      .tam-circle--tam   { width: 280px; height: 280px; }
-      .tam-circle--sam   { width: 186px; height: 186px; }
-      .tam-circle--som   { width: 96px; height: 96px; }
+      .tam-visualization { width: 320px; height: 320px; }
+      .tam-circle--tam   { width: 300px; height: 300px; }
+      .tam-circle--sam   { width: 200px; height: 200px; }
+      .tam-circle--som   { width: 120px; height: 120px; }
+      .tam-som-value { font-size: 14px; }
       .cagr-badge { right: -12px; }
 
       .founder-card { padding: 40px 28px; }
@@ -1913,6 +1940,9 @@
   <div id="loading-screen" role="status" aria-label="Loading Neighbour Kitchen" aria-live="polite">
     <!-- Content injected by JS -->
   </div>
+
+  <!-- Page content — hidden behind circular mask during loading -->
+  <div id="page-content" style="clip-path: circle(0% at 50% 45%); will-change: clip-path;">
 
   <!-- ============================================================
        NAV
@@ -2384,7 +2414,7 @@
           <div class="timeline" role="list" aria-label="Development timeline">
             <div class="timeline-line" aria-hidden="true"></div>
             <div class="timeline-items">
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="foundation" role="listitem">
                 <div class="timeline-content">
                   <div class="timeline-date">Mar 28</div>
                   <div class="timeline-title">Project Kickoff</div>
@@ -2397,7 +2427,7 @@
                 <div class="timeline-spacer"></div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="backend" role="listitem">
                 <div class="timeline-spacer"></div>
                 <div class="timeline-dot-col" aria-hidden="true">
                   <div class="timeline-dot"></div>
@@ -2410,7 +2440,7 @@
                 </div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="frontend" role="listitem">
                 <div class="timeline-content">
                   <div class="timeline-date">Mar 30</div>
                   <div class="timeline-title">Core Screens</div>
@@ -2423,7 +2453,7 @@
                 <div class="timeline-spacer"></div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="tooling" role="listitem">
                 <div class="timeline-spacer"></div>
                 <div class="timeline-dot-col" aria-hidden="true">
                   <div class="timeline-dot"></div>
@@ -2436,7 +2466,7 @@
                 </div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="frontend" role="listitem">
                 <div class="timeline-content">
                   <div class="timeline-date">Apr 1</div>
                   <div class="timeline-title">Advanced Features</div>
@@ -2449,7 +2479,7 @@
                 <div class="timeline-spacer"></div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="ai" role="listitem">
                 <div class="timeline-spacer"></div>
                 <div class="timeline-dot-col" aria-hidden="true">
                   <div class="timeline-dot"></div>
@@ -2462,12 +2492,12 @@
                 </div>
               </div>
 
-              <div class="timeline-item" role="listitem">
+              <div class="timeline-item" data-type="security" role="listitem">
                 <div class="timeline-content">
                   <div class="timeline-date">Apr 3</div>
                   <div class="timeline-title">Community &amp; Security</div>
                   <div class="timeline-desc">Insights tab, trending/articles, security audit, premium nav, investor dashboard.</div>
-                  <span class="timeline-badge timeline-badge--frontend">Frontend</span>
+                  <span class="timeline-badge timeline-badge--security">Security</span>
                 </div>
                 <div class="timeline-dot-col" aria-hidden="true">
                   <div class="timeline-dot"></div>
@@ -2673,11 +2703,13 @@
                 </div>
               </div>
               <div class="tam-circle tam-circle--sam">
-                <div class="tam-label">₹45K Cr</div>
-                <div class="tam-sublabel">SAM — Urban Tiffin</div>
+                <div class="tam-sam-label">
+                  <div class="tam-label">₹45K Cr</div>
+                  <div class="tam-sublabel">SAM — Urban Tiffin</div>
+                </div>
               </div>
               <div class="tam-circle tam-circle--som">
-                <div class="tam-label" style="font-size:14px;">₹500 Cr</div>
+                <div class="tam-label tam-som-value">₹500 Cr</div>
                 <div class="tam-sublabel">SOM — Y3</div>
               </div>
               <div class="cagr-badge" aria-label="18.5 percent CAGR">
@@ -2961,6 +2993,8 @@
     <p class="footer-credit">Built with <a href="https://claude.ai/code" rel="noopener" target="_blank">Claude Code</a></p>
   </footer>
 
+  </div><!-- /#page-content -->
+
   <!-- ============================================================
        SCRIPTS
   ============================================================ -->
@@ -3070,25 +3104,19 @@
         potWrap.appendChild(s);
       }
 
-      const potSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      potSVG.setAttribute('viewBox', '0 0 64 64');
-      potSVG.setAttribute('fill', 'none');
-      potSVG.classList.add('loading-pot-icon');
-      potSVG.innerHTML = `
-        <!-- Pot body -->
-        <rect x="10" y="24" width="44" height="28" rx="6" fill="none" stroke="rgba(74,222,128,0.7)" stroke-width="2.5"/>
-        <!-- Lid -->
-        <rect x="8" y="18" width="48" height="8" rx="4" fill="none" stroke="rgba(74,222,128,0.6)" stroke-width="2"/>
-        <!-- Lid knob -->
-        <rect x="28" y="13" width="8" height="5" rx="2.5" fill="rgba(74,222,128,0.5)"/>
-        <!-- Left handle -->
-        <path d="M10 30 Q4 30 4 36 Q4 42 10 42" stroke="rgba(74,222,128,0.5)" stroke-width="2" stroke-linecap="round"/>
-        <!-- Right handle -->
-        <path d="M54 30 Q60 30 60 36 Q60 42 54 42" stroke="rgba(74,222,128,0.5)" stroke-width="2" stroke-linecap="round"/>
-        <!-- Sheen line on body -->
-        <line x1="18" y1="30" x2="18" y2="46" stroke="rgba(74,222,128,0.20)" stroke-width="1.5" stroke-linecap="round"/>
+      const hatSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      hatSVG.setAttribute('viewBox', '0 0 64 64');
+      hatSVG.setAttribute('fill', 'none');
+      hatSVG.classList.add('loading-pot-icon');
+      hatSVG.innerHTML = `
+        <!-- Chef hat (toque) -->
+        <path d="M16,42 L16,30 C16,18 24,12 32,12 C40,12 48,18 48,30 L48,42" stroke="rgba(74,222,128,0.7)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="20" cy="26" rx="8" ry="10" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
+        <ellipse cx="32" cy="22" rx="8" ry="12" stroke="rgba(74,222,128,0.6)" stroke-width="2" fill="none"/>
+        <ellipse cx="44" cy="26" rx="8" ry="10" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
+        <rect x="14" y="42" width="36" height="6" rx="2" stroke="rgba(74,222,128,0.7)" stroke-width="2.5" fill="none"/>
       `;
-      potWrap.appendChild(potSVG);
+      potWrap.appendChild(hatSVG);
 
       // Brand letters container
       const brandWrap = document.createElement('div');
@@ -3130,8 +3158,10 @@
       const letters = brandWrap.querySelectorAll('span');
       gsap.set(letters, { opacity: 0, y: 16 });
 
-      // Phase 1: Pot icon scale in (0 → 0.7s)
-      gsap.to(potSVG, {
+      const pageContent = document.getElementById('page-content');
+
+      // Phase 1: Chef hat scale in (0 → 0.7s)
+      gsap.to(hatSVG, {
         opacity: 1,
         scale: 1,
         duration: 0.55,
@@ -3139,23 +3169,14 @@
         delay: 0.1
       });
 
-      // Phase 2: Pot fades out (0.9s → 1.3s)
-      gsap.to(potSVG, {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.35,
-        ease: 'power2.in',
-        delay: 0.9
-      });
-
-      // Phase 3: Letters stagger in after pot fades (starts ~1.1s)
+      // Phase 2: Letters stagger in (starts ~0.8s)
       gsap.to(letters, {
         opacity: 1,
         y: 0,
         duration: 0.5,
         ease: 'power3.out',
-        stagger: 0.038,
-        delay: 1.1
+        stagger: 0.035,
+        delay: 0.8
       });
 
       // Subtitle fade in
@@ -3163,24 +3184,44 @@
         opacity: 1,
         duration: 0.5,
         ease: 'power2.out',
-        delay: 1.7
+        delay: 1.6
       });
 
       // Progress bar fill (runs throughout)
       gsap.to(barFill, {
         width: '100%',
-        duration: 2.1,
+        duration: 2.4,
         ease: 'power2.inOut',
         delay: 0.2
       });
 
-      // Exit — fade out at ~2.6s, total < 3s
-      gsap.to(screen, {
-        opacity: 0,
-        duration: 0.45,
-        ease: 'power2.inOut',
-        delay: 2.6,
+      // Phase 3: Hat pulses up at ~2.0s before the wipe
+      gsap.to(hatSVG, {
+        scale: 1.3,
+        duration: 0.4,
+        ease: 'power2.out',
+        delay: 2.0
+      });
+
+      // Phase 4: Circle-wipe reveal — page content expands outward from center (2.4s)
+      gsap.to(pageContent, {
+        clipPath: 'circle(150% at 50% 45%)',
+        duration: 1.4,
+        ease: 'power3.inOut',
+        delay: 2.4,
+        onStart: () => {
+          // Fade loading screen as the circle grows
+          gsap.to(screen, {
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power2.in',
+            delay: 0.3
+          });
+        },
         onComplete: () => {
+          // Clean up — remove clip-path and loading screen
+          pageContent.style.clipPath = 'none';
+          pageContent.style.willChange = 'auto';
           screen.remove();
           afterLoading();
         }
