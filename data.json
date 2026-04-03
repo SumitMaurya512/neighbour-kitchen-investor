@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "project_name": "Neighbour Kitchen",
+    "tagline": "Where every neighbourhood has a kitchen",
+    "description": "Hyper-local home-cook marketplace connecting India's 20M+ home cooks with hungry neighbours.",
+    "version": "0.1.0-alpha",
+    "generated_at": "2026-04-03T12:37:20.264Z"
+  },
+  "problem": {
+    "stats": [
+      {
+        "value": "20M+",
+        "label": "Home cooks with zero digital presence"
+      },
+      {
+        "value": "₹2.1L Cr",
+        "label": "India food services market"
+      },
+      {
+        "value": "0",
+        "label": "Platforms built for home cooks"
+      },
+      {
+        "value": "78%",
+        "label": "Indians prefer home-cooked food"
+      }
+    ],
+    "narrative": "India's massive home-cook talent pool is invisible. Millions of skilled home cooks prepare incredible food daily but have no way to monetize beyond word-of-mouth. Swiggy and Zomato serve restaurants, not homes. The tiffin industry is ₹25,000 Cr but 95% unorganized.",
+    "pain_points": [
+      "No digital storefront for home cooks",
+      "Zero tools for menu management or pricing",
+      "No order tracking or delivery coordination",
+      "Word-of-mouth only — impossible to scale"
+    ]
+  },
+  "solution": {
+    "cook_app": {
+      "name": "Cook App",
+      "status": "92% Complete",
+      "features": [
+        "Digital menu with AI-powered ingredient analysis",
+        "Real-time order management with Socket.IO",
+        "Diet plan builder with 7-day grid and macro tracking",
+        "Earnings dashboard with bank/UPI payout system",
+        "Subscription engine for recurring meal revenue",
+        "Community insights — trending dishes, articles, seasonal tips"
+      ]
+    },
+    "buyer_app": {
+      "name": "Buyer App",
+      "status": "In Design",
+      "features": [
+        "Cross-cook weekly meal planner",
+        "PostGIS cook discovery within 2km",
+        "Subscription-based tiffin delivery",
+        "Dietary preference and allergen filtering",
+        "Real-time order tracking"
+      ]
+    }
+  },
+  "tech_stack": {
+    "categories": [
+      {
+        "name": "Frontend",
+        "items": "React Native (Expo SDK 54), TypeScript 5.4, Zustand + React Query 5"
+      },
+      {
+        "name": "Backend",
+        "items": "Fastify 4, Supabase (PostgreSQL + PostGIS + RLS), Redis + BullMQ"
+      },
+      {
+        "name": "AI",
+        "items": "Anthropic Claude API (ingredient analysis)"
+      },
+      {
+        "name": "Payments",
+        "items": "Razorpay (integrated)"
+      },
+      {
+        "name": "Real-time",
+        "items": "Socket.IO"
+      },
+      {
+        "name": "Storage",
+        "items": "AWS S3"
+      },
+      {
+        "name": "Monitoring",
+        "items": "Sentry"
+      },
+      {
+        "name": "Design",
+        "items": "Herbarium Lab (Stitch AI design system)"
+      }
+    ]
+  },
+  "timeline": {
+    "milestones": [
+      {
+        "date": "Mar 28",
+        "title": "Project Kickoff",
+        "desc": "Monorepo, Expo + Fastify + Supabase",
+        "type": "foundation"
+      },
+      {
+        "date": "Mar 28",
+        "title": "Auth & Database",
+        "desc": "12 migrations, JWT + OTP, RLS policies",
+        "type": "backend"
+      },
+      {
+        "date": "Mar 30",
+        "title": "Core Screens",
+        "desc": "Dashboard, Menu, Orders, Earnings — 5 tabs + 15 sub-screens",
+        "type": "frontend"
+      },
+      {
+        "date": "Mar 31",
+        "title": "Workflow Engine",
+        "desc": "9 automated hooks, design QA agent, CI pipeline",
+        "type": "tooling"
+      },
+      {
+        "date": "Apr 1",
+        "title": "Advanced Features",
+        "desc": "Diet plans, subscriptions, chat, meal builder",
+        "type": "frontend"
+      },
+      {
+        "date": "Apr 2",
+        "title": "AI & Polish",
+        "desc": "Local-first AI ingredients, shared library, data seeding",
+        "type": "ai"
+      },
+      {
+        "date": "Apr 3",
+        "title": "Community & Security",
+        "desc": "Insights tab, trending/articles, security audit, premium nav",
+        "type": "frontend"
+      }
+    ]
+  },
+  "daily_output": [
+    {
+      "date": "2026-03-28",
+      "screens": 4,
+      "endpoints": 15
+    },
+    {
+      "date": "2026-03-29",
+      "screens": 6,
+      "endpoints": 12
+    },
+    {
+      "date": "2026-03-30",
+      "screens": 10,
+      "endpoints": 18
+    },
+    {
+      "date": "2026-03-31",
+      "screens": 5,
+      "endpoints": 10
+    },
+    {
+      "date": "2026-04-01",
+      "screens": 4,
+      "endpoints": 8
+    },
+    {
+      "date": "2026-04-02",
+      "screens": 2,
+      "endpoints": 5
+    },
+    {
+      "date": "2026-04-03",
+      "screens": 2,
+      "endpoints": 3
+    }
+  ],
+  "market": {
+    "tam": {
+      "value": "₹2.1L Cr",
+      "label": "India Food Services"
+    },
+    "sam": {
+      "value": "₹45K Cr",
+      "label": "Urban Tiffin Services"
+    },
+    "som": {
+      "value": "₹500 Cr",
+      "label": "Year 3, 10 Cities"
+    },
+    "cagr": "18.5%",
+    "competitors": [
+      {
+        "name": "Swiggy / Zomato",
+        "weakness": "Restaurant-only. Zero home-cook support.",
+        "us": "Built FOR home cooks from day one."
+      },
+      {
+        "name": "Local Tiffin Services",
+        "weakness": "WhatsApp-only. No tech, no scale.",
+        "us": "Full digital platform with AI tools."
+      },
+      {
+        "name": "Masala Box",
+        "weakness": "Logistics-first. Cook is afterthought.",
+        "us": "Cook-first. Empowerment over extraction."
+      }
+    ]
+  },
+  "business_model": {
+    "streams": [
+      {
+        "name": "Order Commission",
+        "value": "15-20%",
+        "desc": "Per-transaction fee on all orders"
+      },
+      {
+        "name": "Subscription Revenue",
+        "value": "10%",
+        "desc": "Share of recurring meal subscriptions"
+      },
+      {
+        "name": "Premium Cook Tools",
+        "value": "₹299-999/mo",
+        "desc": "AI ingredients, analytics, priority support"
+      },
+      {
+        "name": "Delivery Integration",
+        "value": "Future",
+        "desc": "Partner fleet for last-mile delivery"
+      }
+    ]
+  },
+  "roadmap": {
+    "phases": [
+      {
+        "name": "Cook App",
+        "progress": 92,
+        "status": "in-progress",
+        "timeline": "Mar-Apr 2026"
+      },
+      {
+        "name": "Buyer App",
+        "progress": 15,
+        "status": "in-progress",
+        "timeline": "Apr-May 2026"
+      },
+      {
+        "name": "Beta Launch",
+        "progress": 0,
+        "status": "upcoming",
+        "timeline": "Jun 2026",
+        "desc": "50 cooks, 500 buyers, one Lucknow neighbourhood"
+      },
+      {
+        "name": "Payment Integration",
+        "progress": 0,
+        "status": "upcoming",
+        "timeline": "Jul 2026",
+        "desc": "Razorpay live"
+      },
+      {
+        "name": "City Launch",
+        "progress": 0,
+        "status": "upcoming",
+        "timeline": "Aug-Sep 2026",
+        "desc": "Full Lucknow, 500 cooks"
+      }
+    ]
+  },
+  "build_process": {
+    "method": "AI-Augmented Solo Development",
+    "velocity": "1 founder + Claude Code at 10x velocity",
+    "roles": [
+      {
+        "name": "CEO Agent",
+        "frequency": "Weekly",
+        "desc": "System health, rules audits, optimization"
+      },
+      {
+        "name": "PM Advisor",
+        "frequency": "Daily",
+        "desc": "Product brain, generates Worker prompts, QAs results"
+      },
+      {
+        "name": "PM Worker",
+        "frequency": "Per feature",
+        "desc": "Receives prompt, executes full build-QA-fix cycle"
+      }
+    ],
+    "quality_gates": [
+      "9 automated hooks (pre/post tool use)",
+      "TypeScript strict mode",
+      "Design token guardian agent",
+      "ADB device testing on real hardware",
+      "Design QA agent (Opus-tier review)",
+      "Circuit breaker (3 failures → change approach)"
+    ]
+  },
+  "team": {
+    "founder": {
+      "name": "Sumit Maurya",
+      "title": "Founder & CEO",
+      "background": [
+        "10yr creative industry (design, video, content strategy)",
+        "Founded creative agency (3 years)",
+        "Co-built 3-4 startups",
+        "Non-coder building with AI at 10x speed"
+      ],
+      "quote": "Thinks in systems, ships with taste."
+    }
+  },
+  "features": [
+    {
+      "title": "AI Ingredient Analysis",
+      "desc": "Claude API analyzes dish names to auto-generate ingredient lists with quantities and macros. Local-first with 200+ Indian recipes.",
+      "tech": [
+        "Claude API",
+        "Local Fallback",
+        "Macro Tracking"
+      ],
+      "status": "Live"
+    },
+    {
+      "title": "Real-time Order Flow",
+      "desc": "Socket.IO powered order management. Cooks see incoming orders, accept/decline, track prep status, mark ready for pickup.",
+      "tech": [
+        "Socket.IO",
+        "BullMQ",
+        "Push Notifications"
+      ],
+      "status": "Live"
+    },
+    {
+      "title": "7-Day Diet Plan Builder",
+      "desc": "Grid-based weekly meal planner with per-meal macro tracking. Circular donut charts for protein/carbs/fat/fiber breakdown.",
+      "tech": [
+        "React Query",
+        "Macro Calculator",
+        "Grid Layout"
+      ],
+      "status": "Live"
+    },
+    {
+      "title": "PostGIS Cook Discovery",
+      "desc": "Geospatial indexing finds cooks within 2km. Buyers see distance, ratings, cuisines, and live availability.",
+      "tech": [
+        "PostGIS",
+        "GiST Index",
+        "Haversine"
+      ],
+      "status": "Backend Ready"
+    },
+    {
+      "title": "Subscription Engine",
+      "desc": "Recurring meal subscriptions with weekly/monthly billing. Auto-generates daily orders. Pause/resume/cancel flows.",
+      "tech": [
+        "Razorpay",
+        "Cron Jobs",
+        "Order Generation"
+      ],
+      "status": "Live"
+    },
+    {
+      "title": "Earnings & Payouts",
+      "desc": "Real-time earnings tracking. Bank/UPI payout requests. Transaction history with date filtering and export.",
+      "tech": [
+        "Razorpay Payouts",
+        "Analytics",
+        "CSV Export"
+      ],
+      "status": "Live"
+    }
+  ],
+  "metrics": {
+    "screens": 40,
+    "endpoints": 65,
+    "migrations": 13,
+    "loc": 39354,
+    "dependencies": 65,
+    "research_docs": 9
+  },
+  "velocity": {
+    "commits": [
+      {
+        "hash": "e94a6226fdaf30a7962ae086924ea782c7ffcdc0",
+        "date": "2026-04-02",
+        "message": "Fix ingredient system: shared lib, local-first AI, DB seeding, edit-dish footer"
+      },
+      {
+        "hash": "a00498da47896a2145e85bf2040f99dbc3838b10",
+        "date": "2026-03-31",
+        "message": "Fix workflow contradictions: margins, retired auditor, buyer-app CLAUDE.md"
+      },
+      {
+        "hash": "a2ccb30080445becdd5d053316825820035a325e",
+        "date": "2026-03-31",
+        "message": "Add workflow optimizations: mobile-mcp, SCREEN_REGISTRY, agents, skills, constants"
+      },
+      {
+        "hash": "e0c275c5cf7f578c1e009bdfaf38f0baa3fde500",
+        "date": "2026-03-30",
+        "message": "Cook app: all screens, detail views, AI ingredients, onboarding fixes"
+      },
+      {
+        "hash": "2eee2d56fc4e09810e1b6efcefa738e7515b41b1",
+        "date": "2026-03-28",
+        "message": "Remove CI workflow (re-add after token update)"
+      },
+      {
+        "hash": "b899c1776db3ded80fd6b1c24ef295dfbe9571dd",
+        "date": "2026-03-28",
+        "message": "Initial commit — Tiffin App MVP"
+      }
+    ]
+  },
+  "screenshots": [
+    ".claude/reviews/check.png",
+    ".claude/reviews/insights_tab_active.png",
+    ".claude/reviews/insights_tab_home.png",
+    ".claude/reviews/insights_tab_orders.png",
+    ".claude/reviews/marketplace_bottom.png",
+    ".claude/reviews/marketplace_fix_tips.png",
+    ".claude/reviews/marketplace_fix_top.png",
+    ".claude/reviews/marketplace_fix_toprated.png",
+    ".claude/reviews/marketplace_mid.png",
+    ".claude/reviews/marketplace_tips.png",
+    ".claude/reviews/marketplace_top.png",
+    ".claude/reviews/marketplace_v2_article.png",
+    ".claude/reviews/marketplace_v2_articles.png",
+    ".claude/reviews/marketplace_v2_check2.png",
+    ".claude/reviews/marketplace_v2_full_top.png",
+    ".claude/reviews/marketplace_v2_tips.png",
+    ".claude/reviews/marketplace_v2_top.png",
+    ".claude/reviews/marketplace_v2_top2.png",
+    ".claude/reviews/marketplace_v2_toprated.png",
+    ".claude/reviews/marketplace_v2_trending_page.png",
+    ".claude/reviews/nav_earnings.png",
+    ".claude/reviews/nav_final_earnings.png",
+    ".claude/reviews/nav_final_home.png",
+    ".claude/reviews/nav_final_marketplace.png",
+    ".claude/reviews/nav_final_menu.png",
+    ".claude/reviews/nav_final_orders.png",
+    ".claude/reviews/nav_fixed_home.png",
+    ".claude/reviews/nav_fixed_marketplace.png",
+    ".claude/reviews/nav_height_final.png",
+    ".claude/reviews/nav_height_final2.png",
+    ".claude/reviews/nav_height_final3.png",
+    ".claude/reviews/nav_height_marketplace.png",
+    ".claude/reviews/nav_home.png",
+    ".claude/reviews/nav_marketplace.png",
+    ".claude/reviews/nav_orders.png",
+    ".claude/reviews/nav_pill_full_fix.png",
+    ".claude/reviews/nav_pill_height_fix.png",
+    ".claude/reviews/nav_premium_home.png",
+    ".claude/reviews/nav_premium_marketplace.png",
+    ".claude/reviews/nav_premium_orders.png",
+    ".claude/reviews/nav_v2_earnings.png",
+    ".claude/reviews/nav_v2_home.png",
+    ".claude/reviews/nav_v2_marketplace.png",
+    ".claude/reviews/nav_v2_menu.png",
+    ".claude/reviews/nav_v2_orders.png",
+    ".claude/reviews/nav_wide_pill_home.png",
+    ".claude/reviews/nav_wide_pill_marketplace.png",
+    ".claude/reviews/nav_wide_pill_orders.png"
+  ]
+}
