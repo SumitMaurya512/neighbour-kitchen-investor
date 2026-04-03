@@ -141,53 +141,44 @@
     #loading-screen {
       position: fixed;
       inset: 0;
-      background: var(--bg-dark);
+      background: #FFFFFF;
       z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      pointer-events: none;
+      gap: 16px;
     }
 
-    .loading-brand {
-      display: flex;
-      gap: 0;
-      overflow: hidden;
-    }
-
-    .loading-letter {
-      display: inline-block;
-      font-size: clamp(18px, 2.5vw, 28px);
-      font-weight: 900;
-      letter-spacing: 0.18em;
-      color: var(--text-white);
-      will-change: transform, opacity;
-    }
-
-    .loading-subtitle {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
+    .loading-brand-text {
+      font-size: clamp(14px, 2vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: #065F46;
       text-transform: uppercase;
-      color: var(--text-muted-light);
-      opacity: 0;
     }
 
     .loading-bar {
-      width: 200px;
-      height: 1.5px;
-      background: rgba(255,255,255,0.08);
+      width: 160px;
+      height: 2px;
+      background: rgba(6,95,70,0.12);
       border-radius: 2px;
       overflow: hidden;
-      margin-top: 12px;
     }
 
     .loading-bar-fill {
       height: 100%;
       width: 0%;
-      background: var(--gradient-green);
+      background: linear-gradient(135deg, #065F46, #16A34A, #4ADE80);
+    }
+
+    /* Circle reveal overlay — starts solid white, JS punches a growing transparent hole via radial-gradient background */
+    #circle-reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: #FFFFFF;
+      pointer-events: none;
     }
 
     /* ============================================================
@@ -1886,37 +1877,7 @@
       color: rgba(255,255,255,0.25);
     }
 
-    /* Loading screen pot icon */
-    .loading-pot-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      margin-bottom: 8px;
-    }
-    .loading-pot-icon {
-      width: 64px;
-      height: 64px;
-      opacity: 0;
-      transform: scale(0.6);
-    }
-    .steam-particle {
-      position: absolute;
-      width: 3px;
-      border-radius: 4px;
-      background: rgba(255,255,255,0.35);
-      bottom: 68px;
-      animation: steam-rise 1.4s ease-out infinite;
-      opacity: 0;
-    }
-    .steam-particle:nth-child(1) { left: calc(50% - 14px); animation-delay: 0s; height: 14px; }
-    .steam-particle:nth-child(2) { left: calc(50% - 2px);  animation-delay: 0.22s; height: 18px; }
-    .steam-particle:nth-child(3) { left: calc(50% + 10px); animation-delay: 0.44s; height: 12px; }
-    @keyframes steam-rise {
-      0%   { opacity: 0;   transform: translateY(0) scaleX(1); }
-      30%  { opacity: 0.6; }
-      100% { opacity: 0;   transform: translateY(-28px) scaleX(1.6); }
-    }
+    /* (old pot/steam CSS removed — using white overlay approach) */
 
     /* ============================================================
        REDUCED MOTION
@@ -1938,11 +1899,12 @@
        SECTION 0: LOADING SCREEN
   ============================================================ -->
   <div id="loading-screen" role="status" aria-label="Loading Neighbour Kitchen" aria-live="polite">
-    <!-- Content injected by JS -->
+    <div class="loading-brand-text">Neighbour Kitchen</div>
+    <div class="loading-bar"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
   </div>
+  <div id="circle-reveal"></div>
 
-  <!-- Page content — hidden behind circular mask during loading -->
-  <div id="page-content" style="clip-path: circle(0% at 50% 45%); will-change: clip-path;">
+  <div id="page-content">
 
   <!-- ============================================================
        NAV
@@ -3033,6 +2995,9 @@
     async function init() {
       updateFooter(EMBEDDED_DATA.meta.generated_at);
 
+      // Init Vanta early so dark hero is visible behind the white overlay
+      initVanta();
+
       // Build and run loading screen animation
       buildLoadingScreen();
 
@@ -3053,6 +3018,18 @@
 
     document.addEventListener('DOMContentLoaded', init);
 
+    // Safety fallback — if reveal never completes (GSAP fail, CDN timeout), force-show after 6s
+    setTimeout(() => {
+      const ls = document.getElementById('loading-screen');
+      const cr = document.getElementById('circle-reveal');
+      if (ls) ls.remove();
+      if (cr) cr.remove();
+      if (!window.__loadingDone) {
+        window.__loadingDone = true;
+        afterLoading();
+      }
+    }, 6000);
+
     // ============================================================
     // FOOTER
     // ============================================================
@@ -3065,167 +3042,92 @@
     }
 
     // ============================================================
-    // LOADING SCREEN — Pot icon + letter stagger reveal
+    // LOADING SCREEN — White overlay with circle-wipe reveal
     // ============================================================
     function buildLoadingScreen() {
       const screen = document.getElementById('loading-screen');
+      const circleReveal = document.getElementById('circle-reveal');
+
       if (!screen) {
+        if (circleReveal) circleReveal.remove();
         afterLoading();
         return;
       }
-
-      // Build DOM structure
-      screen.style.cssText = `
-        position: fixed; inset: 0;
-        background: var(--bg-dark);
-        z-index: 9999;
-        display: flex; flex-direction: column;
-        align-items: center; justify-content: center;
-        gap: 16px;
-      `;
 
       if (prefersReducedMotion) {
         screen.remove();
+        if (circleReveal) circleReveal.remove();
         afterLoading();
         return;
       }
 
-      // Cooking pot SVG icon with steam container
-      const potWrap = document.createElement('div');
-      potWrap.style.cssText = 'position:relative;display:flex;align-items:center;justify-content:center;width:80px;height:80px;margin-bottom:8px;';
+      // Loading screen is already styled via CSS (white bg, centered flex)
+      // HTML already has brand text + progress bar
 
-      // Steam particles
-      for (let i = 0; i < 3; i++) {
-        const s = document.createElement('div');
-        s.className = 'steam-particle';
-        s.style.setProperty('left', ['calc(50% - 14px)', 'calc(50% - 2px)', 'calc(50% + 10px)'][i]);
-        s.style.height = ['14px', '18px', '12px'][i];
-        s.style.animationDelay = [0, 0.22, 0.44][i] + 's';
-        potWrap.appendChild(s);
+      const brandText = screen.querySelector('.loading-brand-text');
+      const barFill = document.getElementById('loading-bar-fill');
+
+      // Set initial states
+      if (brandText) gsap.set(brandText, { opacity: 0, y: 12 });
+
+      // Phase 1: Brand text fades in (0 → 0.6s)
+      if (brandText) {
+        gsap.to(brandText, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'power3.out',
+          delay: 0.15
+        });
       }
 
-      const hatSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      hatSVG.setAttribute('viewBox', '0 0 64 64');
-      hatSVG.setAttribute('fill', 'none');
-      hatSVG.classList.add('loading-pot-icon');
-      hatSVG.innerHTML = `
-        <!-- Chef hat (toque) -->
-        <path d="M16,42 L16,30 C16,18 24,12 32,12 C40,12 48,18 48,30 L48,42" stroke="rgba(74,222,128,0.7)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <ellipse cx="20" cy="26" rx="8" ry="10" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
-        <ellipse cx="32" cy="22" rx="8" ry="12" stroke="rgba(74,222,128,0.6)" stroke-width="2" fill="none"/>
-        <ellipse cx="44" cy="26" rx="8" ry="10" stroke="rgba(74,222,128,0.5)" stroke-width="2" fill="none"/>
-        <rect x="14" y="42" width="36" height="6" rx="2" stroke="rgba(74,222,128,0.7)" stroke-width="2.5" fill="none"/>
-      `;
-      potWrap.appendChild(hatSVG);
-
-      // Brand letters container
-      const brandWrap = document.createElement('div');
-      brandWrap.style.cssText = 'display:flex;gap:0;';
-
-      const text = 'NEIGHBOUR KITCHEN';
-      [...text].forEach(ch => {
-        const span = document.createElement('span');
-        span.style.cssText = `
-          display: inline-block;
-          font-size: clamp(18px,2.5vw,28px);
-          font-weight: 900;
-          letter-spacing: 0.18em;
-          color: #fff;
-          will-change: transform, opacity;
-        `;
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        brandWrap.appendChild(span);
-      });
-
-      const subtitle = document.createElement('div');
-      subtitle.style.cssText = `
-        font-size:13px; font-weight:500; letter-spacing:0.22em;
-        text-transform:uppercase; color:rgba(255,255,255,0.55); opacity:0;
-      `;
-      subtitle.textContent = 'Investor Dashboard';
-
-      const barOuter = document.createElement('div');
-      barOuter.style.cssText = 'width:200px;height:1.5px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden;margin-top:8px;';
-      const barFill = document.createElement('div');
-      barFill.style.cssText = 'height:100%;width:0%;background:linear-gradient(135deg,#065F46,#16A34A,#4ADE80);';
-      barOuter.appendChild(barFill);
-
-      screen.appendChild(potWrap);
-      screen.appendChild(brandWrap);
-      screen.appendChild(subtitle);
-      screen.appendChild(barOuter);
-
-      const letters = brandWrap.querySelectorAll('span');
-      gsap.set(letters, { opacity: 0, y: 16 });
-
-      const pageContent = document.getElementById('page-content');
-
-      // Phase 1: Chef hat scale in (0 → 0.7s)
-      gsap.to(hatSVG, {
-        opacity: 1,
-        scale: 1,
-        duration: 0.55,
-        ease: 'back.out(1.4)',
-        delay: 0.1
-      });
-
-      // Phase 2: Letters stagger in (starts ~0.8s)
-      gsap.to(letters, {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        ease: 'power3.out',
-        stagger: 0.035,
-        delay: 0.8
-      });
-
-      // Subtitle fade in
-      gsap.to(subtitle, {
-        opacity: 1,
-        duration: 0.5,
-        ease: 'power2.out',
-        delay: 1.6
-      });
-
       // Progress bar fill (runs throughout)
-      gsap.to(barFill, {
-        width: '100%',
-        duration: 2.4,
-        ease: 'power2.inOut',
-        delay: 0.2
-      });
+      if (barFill) {
+        gsap.to(barFill, {
+          width: '100%',
+          duration: 2.0,
+          ease: 'power2.inOut',
+          delay: 0.2
+        });
+      }
 
-      // Phase 3: Hat pulses up at ~2.0s before the wipe
-      gsap.to(hatSVG, {
-        scale: 1.3,
+      // Phase 2: At ~2.0s, fade out loading screen text
+      gsap.to(screen, {
+        opacity: 0,
         duration: 0.4,
-        ease: 'power2.out',
-        delay: 2.0
-      });
-
-      // Phase 4: Circle-wipe reveal — page content expands outward from center (2.4s)
-      gsap.to(pageContent, {
-        clipPath: 'circle(150% at 50% 45%)',
-        duration: 1.4,
-        ease: 'power3.inOut',
-        delay: 2.4,
-        onStart: () => {
-          // Fade loading screen as the circle grows
-          gsap.to(screen, {
-            opacity: 0,
-            duration: 0.8,
-            ease: 'power2.in',
-            delay: 0.3
-          });
-        },
+        ease: 'power2.in',
+        delay: 2.0,
         onComplete: () => {
-          // Clean up — remove clip-path and loading screen
-          pageContent.style.clipPath = 'none';
-          pageContent.style.willChange = 'auto';
           screen.remove();
-          afterLoading();
         }
       });
+
+      // Phase 3: Circle-wipe — grow a transparent HOLE in the white overlay (2.2s)
+      // background switches from solid white to radial-gradient with growing transparent center
+      if (circleReveal) {
+        const wipeObj = { size: 0 };
+        gsap.to(wipeObj, {
+          size: 2000,
+          duration: 1.4,
+          ease: 'power3.inOut',
+          delay: 2.2,
+          onUpdate: function() {
+            const s = Math.round(wipeObj.size);
+            circleReveal.style.background = 'radial-gradient(' + s + 'px at 50% 45%, transparent ' + s + 'px, #FFFFFF ' + (s + 1) + 'px)';
+          },
+          onComplete: () => {
+            circleReveal.remove();
+            window.__loadingDone = true;
+            afterLoading();
+          }
+        });
+      } else {
+        // No circle-reveal div — just proceed after loading screen fades
+        setTimeout(() => {
+          window.__loadingDone = true;
+          afterLoading();
+        }, 2600);
+      }
     }
 
     // ============================================================
@@ -3234,7 +3136,7 @@
     function afterLoading() {
       gsap.registerPlugin(ScrollTrigger);
       initVanta();
-      animateHeroEntrance();
+      // Hero content is already visible through circle reveal — no second animation
       initScrollAnimations();
       initNavScroll();
       initFeatureCards();
